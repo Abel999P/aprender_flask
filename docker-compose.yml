@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  form_db:
+    image: postgres
+    env_file:
+      - .env
+    volumes:
+      - ./DatosPersistentes_Docker:/var/lib/postgresql/data
+  
+  form_flask:
+    build: ./app
+    ports:
+      - "${PORTS_APP}:5000"
+    depends_on:
+      - form_db
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@form_db:5432/${POSTGRES_DB}
